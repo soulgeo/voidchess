@@ -35,8 +35,8 @@ class PrintPiece extends StatelessWidget {
     // Get the piece letter, default to 'P' if not found
     final pieceLetter = pieceMap[piece.toLowerCase()] ?? 'P';
     
-    // Build the path: assets/pieces/paper/wP.svg
-    return '../assets/pieces/papercut/$colorPrefix$pieceLetter.svg';
+    // Build the path: assets/pieces/papercut/$colorPrefix$pieceLetter.svg
+    return 'assets/pieces/papercut/$colorPrefix$pieceLetter.svg';
   }
 
   @override

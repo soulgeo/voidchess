@@ -40,7 +40,7 @@ class MainMenu extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.only(top:150),
-                child: SvgPicture.asset('../assets/logos/flutter_logo.svg', width:100, height: 100, semanticsLabel: 'Dart Logo'),
+                child: SvgPicture.asset('assets/logos/flutter_logo.svg', width:100, height: 100, semanticsLabel: 'Dart Logo'),
               ),
               Padding(
                 padding: EdgeInsets.only(top: 50),
@@ -76,7 +76,7 @@ class MainMenu extends StatelessWidget {
                   ),
                   onPressed: () {
                     Navigator.of(context).pushNamed(
-                      '/second',
+                      '/gamepage',
                       arguments: 'Hello there from the first page!',
                     );
                    },
@@ -135,40 +135,6 @@ class MainMenu extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class SecondPage extends StatelessWidget {
-
-  const SecondPage({
-    super.key,
-    required this.data,
-    });
-
-  final String data;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Void Chess'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              'Second Page',
-              style: TextStyle(fontSize: 50),
-            ),
-            Text(
-              data,
-              style: TextStyle(fontSize: 20),
-            ),
-          ],
         ),
       ),
     );

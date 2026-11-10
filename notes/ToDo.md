@@ -2,13 +2,16 @@ Main Menu
 - [x] placeholder logo above title
 - [x] functional play button 
 - [x] placeholder settings button 
+- [ ] separate mainmenu_page from main.dart
+
 
 Game Screen (before engine)
 - [x] routing from play button
-- [ ] chessboard / grid
+- [x] separate game_page file from main.dart
+- [ ] paint chessboard / grid
 - [ ] board / pieces initialization
 - [ ] movable pieces 
-- [ ] placeholder player names 
+- [ ] placeholder player names / clocks
 
 Game Screen (after engine)
 - [ ] available moves graphic 
