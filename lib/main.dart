@@ -123,13 +123,13 @@ class MainMenu extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    PrintPiece(piece: 'bishop', color: 'black', width: 60, height: 60),
+                    PrintPiece(type: 'bishop', color: 'black', width: 60, height: 60),
                     SizedBox(width: 20),
-                    PrintPiece(piece: 'king', color: 'white', width: 60, height: 60),
+                    PrintPiece(type: 'king', color: 'white', width: 60, height: 60),
                     SizedBox(width: 20),
-                    PrintPiece(piece: 'queen', color: 'black', width: 60, height: 60),
+                    PrintPiece(type: 'queen', color: 'black', width: 60, height: 60),
                     SizedBox(width: 20),
-                    PrintPiece(piece: 'rook', color: 'white', width: 60, height: 60),
+                    PrintPiece(type: 'rook', color: 'white', width: 60, height: 60),
                   ]
                 ),
               ),

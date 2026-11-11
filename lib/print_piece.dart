@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class PrintPiece extends StatelessWidget {
-  final String piece;    
+  final String type;    
   final String color;    
   final double? width;
   final double? height;
@@ -10,7 +10,7 @@ class PrintPiece extends StatelessWidget {
 
   const PrintPiece({
     super.key,
-    required this.piece,
+    required this.type,
     required this.color,
     this.width,
     this.height,
@@ -33,7 +33,7 @@ class PrintPiece extends StatelessWidget {
     final colorPrefix = color.toLowerCase() == 'white' ? 'w' : 'b';
     
     // Get the piece letter, default to 'P' if not found
-    final pieceLetter = pieceMap[piece.toLowerCase()] ?? 'P';
+    final pieceLetter = pieceMap[type.toLowerCase()] ?? 'P';
     
     // Build the path: assets/pieces/papercut/$colorPrefix$pieceLetter.svg
     return 'assets/pieces/papercut/$colorPrefix$pieceLetter.svg';

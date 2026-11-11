@@ -8,8 +8,8 @@ Main Menu
 Game Screen (before engine)
 - [x] routing from play button
 - [x] separate game_page file from main.dart
-- [ ] paint chessboard / grid
-- [ ] board / pieces initialization
+- [x] paint chessboard / grid
+- [x] board / pieces initialization
 - [ ] movable pieces 
 - [ ] placeholder player names / clocks
 
