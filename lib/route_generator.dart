@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/main.dart';
-import 'package:voidchess/game_page.dart';
+import 'package:voidchess/main_menu.dart';
+import 'package:voidchess/game_view.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -10,11 +10,11 @@ class RouteGenerator {
     switch (settings.name) {
       case '/':
         return MaterialPageRoute(builder: (_) => MainMenu());
-      case '/gamepage':
+      case '/game_view':
         // Validation of correct data type
         if (args is String) {
           return MaterialPageRoute(
-            builder: (_) => GamePage(
+            builder: (_) => GameView(
                   data: args
                 ),
           );

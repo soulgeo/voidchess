@@ -11,6 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.3.0
+  gap: ^3.1.0
   google_fonts: ^8.2.0
 
 dev_dependencies:

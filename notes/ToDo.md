@@ -2,18 +2,23 @@ Main Menu
 - [x] placeholder logo above title
 - [x] functional play button 
 - [x] placeholder settings button 
-- [ ] separate mainmenu_page from main.dart
+- [x] separate mainmenu_page from main.dart
+- [x] replace padding with SizedBox 
 
 
-Game Screen (before engine)
+Game View (before engine)
 - [x] routing from play button
 - [x] separate game_page file from main.dart
 - [x] paint chessboard / grid
-- [x] board / pieces initialization
-- [ ] movable pieces 
+- [x] board / pieces initialization (get_board_state)
+- [ ] add visible board coordinates 
 - [ ] placeholder player names / clocks
+- [ ] create captured pieces UI
+- [ ] create move hitory UI
+- [ ] make pieces movable
 
-Game Screen (after engine)
+
+Game View (after engine)
 - [ ] available moves graphic 
 - [ ] captured pieces
 - [ ] turn indication 
