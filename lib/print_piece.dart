@@ -26,14 +26,14 @@ class PrintPiece extends StatelessWidget {
       'rook': 'R',
       'bishop': 'B',
       'knight': 'N',
-      'pawn': 'P',
+      'pawn': 'p',
     };
 
     // Map color to Lichess prefix
     final colorPrefix = color.toLowerCase() == 'white' ? 'w' : 'b';
     
     // Get the piece letter, default to 'P' if not found
-    final pieceLetter = pieceMap[type.toLowerCase()] ?? 'P';
+    final pieceLetter = pieceMap[type.toLowerCase()] ?? 'p';
     
     // Build the path: assets/pieces/papercut/$colorPrefix$pieceLetter.svg
     return 'assets/pieces/papercut/$colorPrefix$pieceLetter.svg';
