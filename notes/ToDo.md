@@ -12,17 +12,16 @@ Game View (before engine)
 - [x] paint chessboard / grid
 - [x] board / pieces initialization (get_board_state)
 - [ ] add visible board coordinates 
-- [ ] placeholder player names / clocks
-- [ ] create captured pieces UI
+- [ ] placeholder player names / clocks (IN DEVELOPMENT)
+- [ ] create captured pieces UI (IN DEVELOPMENT)
 - [ ] create move hitory UI
 - [ ] make pieces movable
 
 
 Game View (after engine)
 - [ ] available moves graphic 
-- [ ] captured pieces
+- [ ] functional captured pieces UI
 - [ ] turn indication 
-- [ ] clocks
 
 Game Over Menu
 - [ ] show popup/modal 

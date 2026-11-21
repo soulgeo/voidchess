@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'print_piece.dart';
-import 'define_piece.dart';
 import 'get_board_state.dart';
+import 'define_piece.dart';
+import 'get_captured_pieces.dart';
 import 'print_captured_pieces.dart';
 
 class GameView extends StatelessWidget {
@@ -20,11 +22,9 @@ class GameView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0,),
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 14.0),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9.0),
-              height: 80.0,
-              width: 350.0,
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
               decoration: BoxDecoration(
                 color: const Color.fromARGB(172, 127, 166, 213), 
                 borderRadius: BorderRadius.circular(15.0),   
@@ -33,25 +33,39 @@ class GameView extends StatelessWidget {
                   width: 5.0,
                 ),
               ),
-              child: Column(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      mainAxisSize: MainAxisSize.max,
+                    flex:3,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                        "Player1",
-                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(212, 0, 8, 34)),
-                        ),
-                        Text(
-                        "5:00", // Placeholder for the timer
-                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold,color: Color.fromARGB(212, 0, 8, 34)),
-                        ),
+                        Padding( 
+                          padding: EdgeInsetsGeometry.only(top: 10),      
+                            child: Text(
+                            "Player1",
+                            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(212, 0, 8, 34)),
+                            ),
+                          ),
+                        PrintCapturedPieces(color: 'black', capturedPieces: capturedPieces.pieces ),
+                        Gap(5),
                       ],
                     ),
                   ),
-                PrintCapturedPieces(color: 'black'),
+                  Expanded(
+                    flex: 1,
+                    child: Padding(
+                      padding: EdgeInsetsGeometry.only(right: 20),
+                      child: Align(
+                        alignment: Alignment.centerRight, //prevents jittering when numbers change
+                        child: Text(
+                        "5:00", // Placeholder for the timer
+                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold,color: Color.fromARGB(212, 0, 8, 34)),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -72,7 +86,7 @@ class GameView extends StatelessWidget {
                   // Determine light or dark square
                   bool isLight = (row + col) % 2 == 0;
                   
-                  Piece? currentPiece =  activeBoard.grid[row][col];
+                  Piece ? currentPiece =  activeBoard.grid[row][col];
 
                   return Container(
                     color: isLight ? const Color.fromARGB(255, 207, 207, 207) : const Color.fromARGB(255, 15, 15, 15),
