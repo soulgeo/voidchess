@@ -3,17 +3,32 @@ import 'package:gap/gap.dart';
 import 'print_piece.dart';
 import 'get_board_state.dart';
 import 'define_piece.dart';
-import 'get_captured_pieces.dart';
-import 'print_captured_pieces.dart';
+import 'player_card.dart';
 
-class GameView extends StatelessWidget {
+class GameView extends StatefulWidget {
 
   const GameView({
     super.key,
     required this.data,
+    required this.initialTurnP1
     });
+
   final String data;
-  
+  final bool initialTurnP1;
+
+  @override
+  State<GameView> createState() => _GameViewState();
+}
+
+  class _GameViewState extends State<GameView> {
+  late bool turnP1;
+
+  @override
+  void initState() {
+    super.initState();
+    turnP1 = widget.initialTurnP1;
+  } 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,55 +36,7 @@ class GameView extends StatelessWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 14.0),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(172, 127, 166, 213), 
-                borderRadius: BorderRadius.circular(15.0),   
-                border: Border.all(
-                  color: const Color.fromARGB(212, 0, 8, 34), 
-                  width: 5.0,
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    flex:3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding( 
-                          padding: EdgeInsetsGeometry.only(top: 10),      
-                            child: Text(
-                            "Player1",
-                            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(212, 0, 8, 34)),
-                            ),
-                          ),
-                        PrintCapturedPieces(color: 'black', capturedPieces: capturedPieces.pieces ),
-                        Gap(5),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Padding(
-                      padding: EdgeInsetsGeometry.only(right: 20),
-                      child: Align(
-                        alignment: Alignment.centerRight, //prevents jittering when numbers change
-                        child: Text(
-                        "5:00", // Placeholder for the timer
-                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold,color: Color.fromARGB(212, 0, 8, 34)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          PlayerCard(playerName: 'Player2', playerColor: 'black', turnP1: turnP1,),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24.0),
             child: AspectRatio(
@@ -105,6 +72,7 @@ class GameView extends StatelessWidget {
               ),
             ),
           ),
+          PlayerCard(playerName: 'Player1', playerColor: 'white', turnP1: turnP1,),
         ],
       ),
     );
