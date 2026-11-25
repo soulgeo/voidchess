@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'print_piece.dart';
 import 'get_board_state.dart';
 import 'define_piece.dart';
