@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'get_captured_pieces.dart';
 import 'print_captured_pieces.dart';
 import 'package:gap/gap.dart';
+import 'clock.dart';
 
 class PlayerCard extends StatelessWidget {
   const PlayerCard ({
@@ -9,11 +10,13 @@ class PlayerCard extends StatelessWidget {
     required this.playerName,
     required this.playerColor,
     required this.turnP1,
+    required this.timeControl,
   });
   
   final String playerName;
   final String playerColor;
   final bool turnP1;
+  final int timeControl;
 
 @override
   Widget build(BuildContext context) {
@@ -33,7 +36,7 @@ class PlayerCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              flex:3,
+              flex:4,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -50,24 +53,19 @@ class PlayerCard extends StatelessWidget {
               ),
             ),
             Expanded(
-              flex: 1,
+              flex: 2,
               child: Padding(
-                padding: EdgeInsetsGeometry.only(right: 4),
+                padding: EdgeInsets.only(right: 2),
                 child: Align(
                   alignment: Alignment.centerRight, //prevents jittering when numbers change
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 207, 235, 253),
-                      border:BoxBorder.all(color:const Color.fromARGB(212, 0, 8, 34), width: 2.0),
+                      border: Border.all(color:const Color.fromARGB(212, 0, 8, 34), width: 2.0),
                       borderRadius: BorderRadius.circular(8.0)
                     ),
-
-                      child: Text(
-                      "5:00", // Placeholder for the timer
-                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold,color: Color.fromARGB(212, 0, 8, 34)),
-
-                    ),
+                    child: Clock(timeControl: timeControl),
                   ),
                 ),
               ),

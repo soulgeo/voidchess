@@ -15,11 +15,11 @@ class PrintCapturedPieces extends StatelessWidget {
   double widthFactorFor(String type) {
     switch(type) {
       case 'pawn':
-        return 0.55; 
+        return 0.4; 
       case 'queen' || 'king':
-        return 0.8;
+        return 0.75;
       default:
-        return 0.7;
+        return 0.65;
     }
   }
   

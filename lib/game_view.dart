@@ -9,24 +9,27 @@ class GameView extends StatefulWidget {
   const GameView({
     super.key,
     required this.data,
-    required this.initialTurnP1
+    required this.initialTurnP1,
+    required this.timeControl,
     });
 
   final String data;
   final bool initialTurnP1;
+  final int timeControl;
 
   @override
   State<GameView> createState() => _GameViewState();
 }
 
   class _GameViewState extends State<GameView> {
-  late bool turnP1;
+  late bool _turnP1;
 
   @override
   void initState() {
     super.initState();
-    turnP1 = widget.initialTurnP1;
+    _turnP1 = widget.initialTurnP1;
   } 
+  
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +38,7 @@ class GameView extends StatefulWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          PlayerCard(playerName: 'Player2', playerColor: 'black', turnP1: turnP1,),
+          PlayerCard(playerName: 'Player2', playerColor: 'black', turnP1: _turnP1, timeControl: widget.timeControl,),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24.0),
             child: AspectRatio(
@@ -71,7 +74,7 @@ class GameView extends StatefulWidget {
               ),
             ),
           ),
-          PlayerCard(playerName: 'Player1', playerColor: 'white', turnP1: turnP1,),
+          PlayerCard(playerName: 'Player1', playerColor: 'white', turnP1: _turnP1, timeControl: 1,),
         ],
       ),
     );

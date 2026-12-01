@@ -50,7 +50,7 @@ class MainMenu extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pushNamed(
                   '/game_view',
-                  arguments: (data: 'Hello there from the first page!', initialTurnP1: true)
+                  arguments: (data: 'Hello there from the first page!', initialTurnP1: true, timeControl: 1)
                 );
               },
               child: Text(
