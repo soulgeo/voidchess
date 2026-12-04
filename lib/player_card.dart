@@ -9,13 +9,11 @@ class PlayerCard extends StatelessWidget {
     super.key,
     required this.playerName,
     required this.playerColor,
-    required this.turnP1,
     required this.timeControl,
   });
   
   final String playerName;
   final String playerColor;
-  final bool turnP1;
   final int timeControl;
 
 @override

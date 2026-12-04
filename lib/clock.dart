@@ -31,10 +31,7 @@ class _ClockState extends State<Clock> {
       if(_timerDuration == 0) {
         timer.cancel();
         _timer = null;
-        setState(() {
-          _timerDuration = 0;
-        });
-      } else {
+      } else {  
         setState(() {
           _timerDuration--;
         });
@@ -42,16 +39,16 @@ class _ClockState extends State<Clock> {
     });
   }
 
-  String _formatTime(int totalSeconds) {
-    final minutes = totalSeconds ~/ 60;
-    final seconds = totalSeconds % 60;
-    return '$minutes:${seconds.toString().padLeft(2, '0')}';
-  }
-
   @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
+  }
+
+  String _formatTime(int totalSeconds) {
+    final minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
   @override
