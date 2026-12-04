@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/main_menu.dart';
-import 'package:voidchess/game_view.dart';
+import 'package:voidchess/frontend/main_menu.dart';
+import 'package:voidchess/frontend/game_view.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'engine/types.dart';
+import '../engine/types.dart';
 
 class PrintedPiece extends StatelessWidget {
   final Piece piece;  

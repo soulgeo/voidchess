@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/printed_piece.dart';
-import 'engine/types.dart';
+import 'package:voidchess/frontend/printed_piece.dart';
+import '../engine/types.dart';
 
 class PrintCapturedPieces extends StatelessWidget {
   final String color; //white or black

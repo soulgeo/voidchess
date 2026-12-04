@@ -1,4 +1,4 @@
-import 'engine/types.dart';
+import '../engine/types.dart';
 
 //get captured pieces
 class GetCapturedPieces {

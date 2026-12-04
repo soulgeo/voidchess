@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/handle_move_request.dart';
+import 'package:voidchess/frontend/handle_move_request.dart';
 import 'printed_piece.dart';
 import 'get_board_state.dart';
-import 'engine/types.dart';
+import '../engine/types.dart';
 import 'player_card.dart';
 import 'is_piece_selected.dart';
 

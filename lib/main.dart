@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/route_generator.dart';
+import 'package:voidchess/frontend/route_generator.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 
