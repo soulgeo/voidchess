@@ -3,20 +3,29 @@ import 'package:voidchess/engine/clock.dart';
 import 'package:voidchess/engine/gamestate.dart';
 import 'package:voidchess/engine/types.dart';
 
-typedef MoveProvider = Future<dynamic> Function();
+typedef MoveProvider = Future<Move> Function(
+  GameState gamestate,
+  Player currentPlayer,
+);
+
+typedef MoveListener = void Function(
+  GameState gamestate,
+  Move move,
+);
 
 enum _MoveWaitOutcome { moveReceived, timedOut }
 
 class GameLoop {
   final gamestate = GameState();
   final MoveProvider getNextMove;
+  final MoveListener? onMove;
   final Map<Player, Clock> clocks = {
     Player.white: Clock(ms: 300000),
     Player.black: Clock(ms: 300000),
   };
   Player? winner;
 
-  GameLoop({required this.getNextMove});
+  GameLoop({required this.getNextMove, this.onMove});
 
   Clock clockFor(Player player) => clocks[player]!;
 
@@ -43,7 +52,7 @@ class GameLoop {
           break;
         }
 
-        final moveFuture = getNextMove();
+        final moveFuture = getNextMove(gamestate, currentPlayer);
 
         // Wait for the next move or for the clock to time out.
         final outcome = await Future.any<_MoveWaitOutcome>([
@@ -60,6 +69,8 @@ class GameLoop {
 
         if (gamestate.legalMoves.contains(move)) {
           gamestate.applyMove(move);
+
+          onMove?.call(gamestate, move);
 
           if (gamestate.turnPlayer == Player.white) {
             blackClock.pause();
