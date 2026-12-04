@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'print_piece.dart';
+import 'package:voidchess/engine/types.dart';
+import 'printed_piece.dart';
 import 'package:gap/gap.dart';
 
 
@@ -50,7 +51,7 @@ class MainMenu extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pushNamed(
                   '/game_view',
-                  arguments: (data: 'Hello there from the first page!', initialTurnP1: true, timeControl: 1)
+                  arguments: (data: 'Hello there from the first page!', timeControl: 1)
                 );
               },
               child: Text(
@@ -92,13 +93,13 @@ class MainMenu extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                PrintPiece(type: 'bishop', color: 'black', width: 60, height: 60),
+                PrintedPiece(piece: bB, width: 60, height: 60),
                 SizedBox(width: 20),
-                PrintPiece(type: 'king', color: 'white', width: 60, height: 60),
+                PrintedPiece(piece: wK, width: 60, height: 60),
                 SizedBox(width: 20),
-                PrintPiece(type: 'queen', color: 'black', width: 60, height: 60),
+                PrintedPiece(piece: bQ, width: 60, height: 60),
                 SizedBox(width: 20),
-                PrintPiece(type: 'rook', color: 'white', width: 60, height: 60),
+                PrintedPiece(piece: wR, width: 60, height: 60),
               ]
             ),
           ],

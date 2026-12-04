@@ -22,6 +22,25 @@ class Piece {
   final PieceType type;
 
   const Piece(this.player, this.type);
+
+  @override
+  String toString() {
+    final colorPrefix = switch (player) {
+      Player.white => 'w',
+      Player.black => 'b',
+    };
+
+    final pieceCode = switch (type) {
+      PieceType.pawn => 'p',
+      PieceType.rook => 'R',
+      PieceType.knight => 'N',
+      PieceType.bishop => 'B',
+      PieceType.queen => 'Q',
+      PieceType.king => 'K',
+    };
+
+    return '$colorPrefix$pieceCode';
+  }
 }
 
 const wp = Piece(Player.white, PieceType.pawn);

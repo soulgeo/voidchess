@@ -1,4 +1,4 @@
-import 'package:voidchess/define_piece.dart';
+import 'engine/types.dart';
 
 //get captured pieces
 class GetCapturedPieces {

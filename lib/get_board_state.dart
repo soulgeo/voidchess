@@ -1,4 +1,4 @@
-import 'package:voidchess/define_piece.dart';
+import 'engine/types.dart';
 
 const __ = null;
 
@@ -14,5 +14,3 @@ class Board {
     [wR, wN, wB, wQ, wK, wB, wN, wR],
   ];
 }
-
-final Board activeBoard = Board();

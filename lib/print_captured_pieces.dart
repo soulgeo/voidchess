@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/print_piece.dart';
-import 'package:voidchess/define_piece.dart';
+import 'package:voidchess/printed_piece.dart';
+import 'engine/types.dart';
 
 class PrintCapturedPieces extends StatelessWidget {
   final String color; //white or black
@@ -12,11 +12,11 @@ class PrintCapturedPieces extends StatelessWidget {
     required this.capturedPieces
     });
   
-  double widthFactorFor(String type) {
+  double widthFactorFor(PieceType type) {
     switch(type) {
-      case 'pawn':
+      case PieceType.pawn:
         return 0.4; 
-      case 'queen' || 'king':
+      case PieceType.queen || PieceType.king:
         return 0.75;
       default:
         return 0.65;
@@ -35,7 +35,7 @@ class PrintCapturedPieces extends StatelessWidget {
         for (final piece in coloredCapturedPieces) 
         Align(
           widthFactor: widthFactorFor(piece.type),
-          child: PrintPiece(type: piece.type, color: piece.color, width: 22, height: 22)
+          child: PrintedPiece(piece: piece, width: 22, height: 22)
         ),
       ],
     );
