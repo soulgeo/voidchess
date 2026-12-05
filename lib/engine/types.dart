@@ -23,8 +23,8 @@ class Piece {
 
   const Piece(this.player, this.type);
 
-  @override
-  String toString() {
+  @override //used in frontend/printed_piece
+  String toString() { 
     final colorPrefix = switch (player) {
       Player.white => 'w',
       Player.black => 'b',

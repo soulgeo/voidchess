@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:voidchess/frontend/handle_move_request.dart';
 import 'printed_piece.dart';
-import 'get_board_state.dart';
 import '../engine/types.dart';
 import 'player_card.dart';
-import 'is_piece_selected.dart';
+import 'rowcol_to_filerank.dart';
+import '../engine/gameloop.dart';
+import 'dart:async';
 
 class GameView extends StatefulWidget {
 
@@ -23,32 +23,96 @@ class GameView extends StatefulWidget {
 
 class _GameViewState extends State<GameView> {
 
-  late String player1Color, player2Color;
-  int? selectedRow, selectedCol;
-  late Board activeBoard;
+  late final GameLoop _gameLoop;
+  Completer<Move>? _moveCompleter;
+  //late String player1Color, player2Color;
+  late int selectedRow, selectedCol; 
+  late bool selectionIsActive;
   late Player turnPlayer;
+
+  void _initGameLoop() {
+    _gameLoop = GameLoop(
+      getNextMove: (gamestate, currentPlayer) {
+        // Create a new Completer for the current turn
+        _moveCompleter = Completer<Move>();
+        return _moveCompleter!.future;
+      },
+      onMove: (gamestate, move) {
+        if (!mounted) return;
+        setState(() {
+          // Re-render board and reset UI selection states
+          selectedRow = -1;
+          selectedCol = -1;
+          selectionIsActive = false;
+        });
+      },
+    );
+
+    // Launch the game loop without blocking initState
+    unawaited(_gameLoop.run());
+  }
 
   @override
   void initState() {
     super.initState();
-    turnPlayer = Player.white;
-    selectedRow = null;
-    selectedCol = null;
-    activeBoard = Board();
+    selectedRow = -1;
+    selectedCol = -1;
+    selectionIsActive = false;
+    _initGameLoop();
   } 
   
   void handleSquareTap(Piece? currentPiece, int row, int col) {
-  setState(() {
-    if (selectedRow == null || selectedRow == null) {
-      if (pieceIsSelected(currentPiece, turnPlayer)) {
-        selectedRow = row;
-        selectedCol = col;
+    turnPlayer = _gameLoop.gamestate.turnPlayer;
+    final legalMoves = _gameLoop.gamestate.legalMoves;
+
+    setState(() {
+      if (!selectionIsActive) {
+        if (currentPiece != null && currentPiece.player == turnPlayer) {
+          selectedRow = row;
+          selectedCol = col;
+          selectionIsActive = true;
+        }
+      } else {
+        final Piece selectedPiece = _gameLoop.gamestate.board.grid[selectedRow][selectedCol]!;
+        final String startSquare = rowColToFileRank(selectedRow, selectedCol);
+        final String endSquare = rowColToFileRank(row, col);
+        
+        final candidateMove = Move(selectedPiece.type, startSquare, endSquare);
+        final matchingMoves = legalMoves.where((m) => m == candidateMove).toList();
+
+        if (matchingMoves.isNotEmpty) {
+          final bool needsPromotion = matchingMoves.any((m) => m.promotingType != null);
+          if (needsPromotion) {
+            // Prompt user for PieceType (queen, rook, bishop, knight) and build:
+            // Move.promotion(startSquare, endSquare, chosenType)
+            // Defaulting to Queen promotion to keep it playable for now
+            final queenPromotionMove = Move.promotion(startSquare, endSquare, PieceType.queen);
+            if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
+              _moveCompleter!.complete(queenPromotionMove);
+            }
+          } else if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
+            _moveCompleter!.complete(candidateMove);
+          }
+        } else if (currentPiece != null && currentPiece.player == turnPlayer) {
+          selectedRow = row;
+          selectedCol = col;
+          selectionIsActive = true;
+        } else {
+          selectedRow = -1;
+          selectedCol = -1;
+          selectionIsActive = false;
+        }
       }
-    } else {
-      handleMoveRequest(selectedRow!, selectedCol!, row, col, activeBoard.grid[selectedRow!][selectedCol!]);
+    });  
+  }
+
+  @override
+  void dispose() {
+    if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
+      _moveCompleter!.completeError('GameView disposed');
     }
-  });
-}
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,13 +142,9 @@ class _GameViewState extends State<GameView> {
                   final Color baseColor = isLight ? const Color.fromARGB(255, 229, 235, 237) : const Color.fromARGB(255, 15, 15, 15);
                   final Color squareColor = isSelected ? const Color.fromARGB(172, 127, 166, 213).withValues(alpha: 0.8) : baseColor;
 
-                  Piece? currentPiece =  activeBoard.grid[row][col];
+                  Piece? currentPiece =  _gameLoop.gamestate.board.grid[row][col];
                   return GestureDetector (
-                    onTap:() {
-                      setState (() {
-                        handleSquareTap(currentPiece, row, col);
-                      });
-                    },
+                    onTap:() => handleSquareTap(currentPiece, row, col),
                     child: Container(
                       color: squareColor,
                       // Here is where you can later check if a piece sits on this square
