@@ -37,10 +37,14 @@ class Clock {
 
   /// Pauses the clock without losing elapsed time.
   void pause() {
-    if (!_stopwatch.isRunning) return;
+    if (!_stopwatch.isRunning) {
+      _isRunning = false;
+      return;
+    } 
     _stopwatch.stop();
     _timeoutTimer?.cancel();
     _timeoutTimer = null;
+    _isRunning = false;
   }
 
   /// Stops the clock permanently and cleans up timers.
@@ -63,7 +67,6 @@ class Clock {
     final left = remainingMilliseconds;
     if (left <= 0) {
       _stopwatch.stop();
-      _isRunning = false;
       if (_timeoutCompleter != null && !_timeoutCompleter!.isCompleted) {
         _timeoutCompleter!.complete();
       }

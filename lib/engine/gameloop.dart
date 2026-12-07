@@ -19,13 +19,18 @@ class GameLoop {
   final gamestate = GameState();
   final MoveProvider getNextMove;
   final MoveListener? onMove;
-  final Map<Player, Clock> clocks = {
-    Player.white: Clock(ms: 300000),
-    Player.black: Clock(ms: 300000),
-  };
+  final int timeControlMinutes;
+  final Map<Player, Clock> clocks;
   Player? winner;
 
-  GameLoop({required this.getNextMove, this.onMove});
+  GameLoop({
+    required this.getNextMove, 
+    this.onMove, 
+    required this.timeControlMinutes
+  }) : clocks = {
+      Player.white: Clock(ms: timeControlMinutes * 60000),
+      Player.black: Clock(ms: timeControlMinutes * 60000),
+    };
 
   Clock clockFor(Player player) => clocks[player]!;
 

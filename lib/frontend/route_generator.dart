@@ -12,11 +12,11 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => MainMenu());
       case '/game_view':
         // Validation of correct data type
-        if (args is ({String data, int timeControl})) {
+        if (args is ({String data, int timeControlMinutes})) {
           return MaterialPageRoute(
             builder: (_) => GameView(
                   data: args.data,
-                  timeControl: args.timeControl,
+                  timeControlMinutes: args.timeControlMinutes,
                 ),
           );
         }

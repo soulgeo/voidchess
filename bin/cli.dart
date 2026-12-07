@@ -222,6 +222,7 @@ void main() async {
   final game = GameLoop(
       getNextMove: getNextMove,
       onMove: (state, _) => printBoard(state.board),
+      timeControlMinutes: 0
     );
     printBoard(game.gamestate.board); // initial position
     await game.run();

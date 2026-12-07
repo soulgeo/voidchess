@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:voidchess/frontend/player_clock.dart';
 import 'get_captured_pieces.dart';
 import 'print_captured_pieces.dart';
 import 'package:gap/gap.dart';
-import 'clock.dart';
 
 class PlayerCard extends StatelessWidget {
   const PlayerCard ({
     super.key,
     required this.playerName,
     required this.playerColor,
-    required this.timeControl,
+    required this.remainingMs,
+    required this.clockIsActive,
   });
   
   final String playerName;
   final String playerColor;
-  final int timeControl;
+  final int Function() remainingMs;
+  final bool clockIsActive;
 
 @override
   Widget build(BuildContext context) {
@@ -59,11 +61,11 @@ class PlayerCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(255, 207, 235, 253),
+                      color: clockIsActive ? const Color.fromARGB(255, 198, 223, 255) : const Color.fromARGB(120, 155, 155, 155),
                       border: Border.all(color:const Color.fromARGB(212, 0, 8, 34), width: 2.0),
                       borderRadius: BorderRadius.circular(8.0)
                     ),
-                    child: Clock(timeControl: timeControl),
+                    child: PlayerClock(remainingMs: remainingMs, clockIsActive: clockIsActive,),
                   ),
                 ),
               ),

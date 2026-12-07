@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Void Chess',
+      title: 'VoidChess',
       theme: ThemeData(
         primarySwatch: Colors.blue,
         textTheme: GoogleFonts.cinzelTextTheme(),

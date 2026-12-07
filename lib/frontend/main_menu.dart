@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:voidchess/engine/types.dart';
 import 'printed_piece.dart';
 import 'package:gap/gap.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 
 class MainMenu extends StatelessWidget {
@@ -17,32 +18,37 @@ class MainMenu extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset('assets/logos/flutter_logo.svg', width:110, height: 110, semanticsLabel: 'Dart Logo'),
-            Gap(30),
+            Gap(40),
             Transform.scale(
               scaleX: 1.0,
-              scaleY: 1.25,
+              scaleY: 1.6,
               child: Text(
-                "Void Chess",
-                style: TextStyle (
-                  fontSize: 54,
+                "VoidChess",
+                maxLines: 1,
+                style: GoogleFonts.cinzelDecorative(
+                  textStyle: Theme.of(context).textTheme.displayLarge,
+                  color: Color.fromARGB(255, 0, 47, 112),
+                  fontSize: 60,
                   fontWeight: FontWeight.bold,
-                  color: const Color.fromARGB(255, 8, 75, 162),
+                  letterSpacing: -5,
+                  height: 1.0,
                 ),
               ),
             ),
             Gap(110),
             TextButton(
               style: ButtonStyle(
+                side: WidgetStateProperty.all<BorderSide>(BorderSide(color: Color.fromARGB(255, 11, 26, 80).withValues(alpha: 0.4), width: 5.0)),
                 fixedSize: WidgetStateProperty.all<Size>(const Size(210, 60)),
-                foregroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 179, 212, 255)),
+                foregroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 220, 235, 250)),
                 backgroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 18, 65, 136)),
                 overlayColor: WidgetStateProperty.resolveWith<Color?>(
                   (Set<WidgetState> states) {
                     if (states.contains(WidgetState.hovered)) {                   
-                      return const Color.fromARGB(255, 50, 134, 202).withValues(alpha: 0.12);
+                      return const Color.fromARGB(255, 248, 251, 255).withValues(alpha: 0.12);
                     }
                     if (states.contains(WidgetState.focused) || states.contains(WidgetState.pressed)) {
-                      return Colors.blue.withValues(alpha: 0.12);
+                      return const Color.fromARGB(255, 32, 117, 246).withValues(alpha: 0.12);
                     }
                     return null; 
                   },
@@ -51,7 +57,7 @@ class MainMenu extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pushNamed(
                   '/game_view',
-                  arguments: (data: 'Hello there from the first page!', timeControl: 5)
+                  arguments: (data: 'Hello there from the first page!', timeControlMinutes: 5) //5mins
                 );
               },
               child: Text(
@@ -65,16 +71,17 @@ class MainMenu extends StatelessWidget {
             Gap(65),
             TextButton(
               style: ButtonStyle(
+                side: WidgetStateProperty.all<BorderSide>(BorderSide(color: Color.fromARGB(255, 11, 26, 80).withValues(alpha: 0.4), width: 5.0)),
                 fixedSize: WidgetStateProperty.all<Size>(const Size(210, 60)),
-                foregroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 179, 212, 255)),
+                foregroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 220, 235, 250)),
                 backgroundColor: WidgetStateProperty.all<Color>(const Color.fromARGB(255, 18, 65, 136)),
                 overlayColor: WidgetStateProperty.resolveWith<Color?> (
                   (Set<WidgetState> states) {
                     if (states.contains(WidgetState.hovered)) {                   
-                      return const Color.fromARGB(255, 50, 134, 202).withValues(alpha: 0.12);
+                      return const Color.fromARGB(255, 248, 251, 255).withValues(alpha: 0.12);
                     }
                     if (states.contains(WidgetState.focused) || states.contains(WidgetState.pressed)) {
-                      return Colors.blue.withValues(alpha: 0.12);
+                      return const Color.fromARGB(255, 32, 117, 246).withValues(alpha: 0.12);
                     }
                     return null; 
                   },
