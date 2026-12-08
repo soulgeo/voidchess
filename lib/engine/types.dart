@@ -81,10 +81,14 @@ class Move {
   final String startSquare;
   final String endSquare;
   final PieceType? promotingType;
+  final PieceType? capturedType;
+  final bool isEnPassant;
 
-
-  const Move(this.type, this.startSquare, this.endSquare) : promotingType = null;
-  const Move.promotion(this.startSquare, this.endSquare, this.promotingType) : type = PieceType.pawn;
+  const Move(this.type, this.startSquare, this.endSquare) : promotingType = null, capturedType = null, isEnPassant = false;
+  const Move.promotion(this.startSquare, this.endSquare, this.promotingType) : type = PieceType.pawn, capturedType = null, isEnPassant = false;
+  const Move.capture(this.type, this.startSquare, this.endSquare, this.capturedType) : promotingType = null, isEnPassant = false;
+  const Move.captureAndPromote(this.startSquare, this.endSquare, this.capturedType, this.promotingType) : type = PieceType.pawn, isEnPassant = false;
+  const Move.enPassant(this.startSquare, this.endSquare) : isEnPassant = true, type = PieceType.pawn, capturedType = PieceType.pawn, promotingType = null;
 
   @override
   bool operator ==(Object other) =>

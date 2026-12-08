@@ -192,15 +192,38 @@ class GameState {
         rank * turnPlayer.unit == 7 || rank * turnPlayer.unit == -2;
 
     // Helper function to add pawn moves to the candidates list, checking for promotions
-    void addPawnMoves(String targetSquare) {
+    void addPawnMoves(String targetSquare, {bool isEnPassant = false}) {
+        
+      if (isEnPassant == true) {
+        candidateMoves.add(Move.enPassant(square, targetSquare));
+        return;
+      }
+      if (board[targetSquare] == null) {
         if (!isAboutToPromote) {
           candidateMoves.add(Move(PieceType.pawn, square, targetSquare));
           return;
+        } 
+        else {
+          candidateMoves.add(Move.promotion(square, targetSquare, PieceType.queen));
+          candidateMoves.add(Move.promotion(square, targetSquare, PieceType.rook));
+          candidateMoves.add(Move.promotion(square, targetSquare, PieceType.bishop));
+          candidateMoves.add(Move.promotion(square, targetSquare, PieceType.knight));
+          return;
         }
-        candidateMoves.add(Move.promotion(square, targetSquare, PieceType.queen));
-        candidateMoves.add(Move.promotion(square, targetSquare, PieceType.rook));
-        candidateMoves.add(Move.promotion( square, targetSquare, PieceType.bishop));
-        candidateMoves.add(Move.promotion(square, targetSquare, PieceType.knight));
+      } 
+      else {
+        if (!isAboutToPromote) {
+          candidateMoves.add(Move.capture(PieceType.pawn, square, targetSquare, board[targetSquare]!.type));
+          return;
+        } 
+        else {
+          candidateMoves.add(Move.captureAndPromote(square, targetSquare, board[targetSquare]!.type, PieceType.queen));
+          candidateMoves.add(Move.captureAndPromote(square, targetSquare, board[targetSquare]!.type, PieceType.rook));
+          candidateMoves.add(Move.captureAndPromote(square, targetSquare, board[targetSquare]!.type, PieceType.bishop));
+          candidateMoves.add(Move.captureAndPromote(square, targetSquare, board[targetSquare]!.type, PieceType.knight));
+          return;
+        }
+      }
     }
 
     if (board[targetSquare] == null) {
@@ -232,10 +255,10 @@ class GameState {
               '${file + n}${rank + 2 * turnPlayer.unit}'
         ) {
           canCaptureEnPassant = true;
-        }
+        } 
       }
       if (canCaptureDiagonally || canCaptureEnPassant) {
-        addPawnMoves(targetSquare);
+        addPawnMoves(targetSquare, isEnPassant: canCaptureEnPassant);
       }
     }
   }
