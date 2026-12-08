@@ -141,7 +141,12 @@ class _GameViewState extends State<GameView> {
         child:Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            PlayerCard(playerName: 'Player2', playerColor: 'black', remainingMs: () => _gameLoop.clockFor(Player.black).remainingMilliseconds, clockIsActive: _gameLoop.clockFor(Player.black).isRunning,),
+            PlayerCard (
+              playerName: 'Player2', 
+              playerColor: 'black', 
+              remainingMs: () => _gameLoop.clockFor(Player.black).remainingMilliseconds, 
+              clockIsActive: _gameLoop.clockFor(Player.black).isRunning,
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24.0),
               child: AspectRatio(
@@ -182,7 +187,12 @@ class _GameViewState extends State<GameView> {
                 ),
               ),
             ),
-            PlayerCard(playerName: 'Player1', playerColor: 'white', remainingMs: () => _gameLoop.clockFor(Player.white).remainingMilliseconds, clockIsActive: _gameLoop.clockFor(Player.white).isRunning,),
+            PlayerCard (
+              playerName: 'Player1', 
+              playerColor: 'white', 
+              remainingMs: () => _gameLoop.clockFor(Player.white).remainingMilliseconds, 
+              clockIsActive: _gameLoop.clockFor(Player.white).isRunning,
+            ),
           ],
         ),
       ),
