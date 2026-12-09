@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'util.dart';
 import 'types.dart';
 import 'board.dart';
@@ -176,7 +178,7 @@ class GameState {
       return false;
     } else {
       // Has Enemy Piece
-      candidateMoves.add(Move(type, square, targetSquare));
+      candidateMoves.add(Move.capture(type, square, targetSquare, board[targetSquare]!.type));
       return false;
     }
   }
@@ -211,7 +213,7 @@ class GameState {
           return;
         }
       } 
-      else {
+      else if (!hasFriendlyPiece(targetSquare)) {
         if (!isAboutToPromote) {
           candidateMoves.add(Move.capture(PieceType.pawn, square, targetSquare, board[targetSquare]!.type));
           return;
@@ -267,11 +269,17 @@ class GameState {
     final square = '$file$rank';
     var shifts = [(-1, -2), (1, -2), (-1, 2), (1, 2), (-2, -1), (2, -1), (-2, 1), (2, 1)];
 
-    var targetSquare = '';
     for (var (a, b) in shifts) {
-      targetSquare = '${file + a}${rank + b}';
-      if (Board.isValidSquare(targetSquare) && !hasFriendlyPiece(targetSquare)) {
+      final targetSquare = '${file + a}${rank + b}';
+      if (Board.isValidSquare(targetSquare)) { 
+        continue;
+      }
+      final piece = board[targetSquare];
+      if (piece == null) {
         candidateMoves.add(Move(PieceType.knight, square, targetSquare));
+      }
+      else if (!hasFriendlyPiece(targetSquare)) {
+        candidateMoves.add(Move.capture(PieceType.knight, square, targetSquare, piece.type));
       }
     }
   }
@@ -471,17 +479,22 @@ class GameState {
     }
   }
 
-
-
   void _calcKingMoves(ChessFile file, int rank) {
     final square = '$file$rank';
     final shifts = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)];
-    var targetSquare = '';
     for (var (a, b) in shifts) {
-      targetSquare = '${file + a}${rank + b}';
-      if (Board.isValidSquare(targetSquare) && !hasFriendlyPiece(targetSquare)) {
+      final targetSquare = '${file + a}${rank + b}';
+      if (!Board.isValidSquare(targetSquare)) {
+        continue;
+      }
+      final piece = board[targetSquare];
+      if (piece == null) {
         candidateMoves.add(Move(PieceType.king, square, targetSquare));
       }
+      else if (!hasFriendlyPiece(targetSquare)) {
+        candidateMoves.add(Move.capture(PieceType.king, square, targetSquare, piece.type));
+      }
+      
     }
 
     _calcCastlingMoves(file, rank);
