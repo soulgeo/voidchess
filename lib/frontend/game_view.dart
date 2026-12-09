@@ -5,6 +5,7 @@ import 'player_card.dart';
 import 'rowcol_to_filerank.dart';
 import '../engine/gameloop.dart';
 import 'dart:async';
+import 'move_indicator.dart';
 
 class GameView extends StatefulWidget {
 
@@ -31,6 +32,7 @@ class _GameViewState extends State<GameView> {
   late int selectedRow, selectedCol;
   late bool selectionIsActive;
   late Player turnPlayer;
+  late List<Move> selectedMoves;
 
   void _initGameLoop() {
     _gameLoop = GameLoop(
@@ -45,6 +47,7 @@ class _GameViewState extends State<GameView> {
           // Re-render board and reset UI selection states
           selectedRow = -1;
           selectedCol = -1;
+          selectedMoves = [];
           selectionIsActive = false;  
         });
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -76,6 +79,7 @@ class _GameViewState extends State<GameView> {
         if (currentPiece != null && currentPiece.player == turnPlayer) {
           selectedRow = row;
           selectedCol = col;
+          selectedMoves = legalMoves.where((m) => m.startSquare == rowColToFileRank(selectedRow, selectedCol)).toList();
           selectionIsActive = true;
         }
       } else {
@@ -102,10 +106,12 @@ class _GameViewState extends State<GameView> {
         } else if (currentPiece != null && currentPiece.player == turnPlayer) {
           selectedRow = row;
           selectedCol = col;
+          selectedMoves = legalMoves.where((m) => m.startSquare == rowColToFileRank(selectedRow, selectedCol)).toList();
           selectionIsActive = true;
         } else {
           selectedRow = -1;
           selectedCol = -1;
+          selectedMoves = [];
           selectionIsActive = false;
         }
       }
@@ -162,24 +168,35 @@ class _GameViewState extends State<GameView> {
                     
                     // Determine light or dark square
                     bool isLight = (row + col) % 2 == 0;
-                    final bool isSelected = (selectedRow == row && selectedCol == col);
 
-                    final Color baseColor = isLight ? const Color.fromARGB(255, 229, 235, 237) : const Color.fromARGB(255, 15, 15, 15);
+                    final bool isSelected = (selectedRow == row && selectedCol == col);
+                    final Color baseColor = isLight ? const Color.fromARGB(255, 229, 235, 237) : const Color.fromARGB(255, 0, 68, 127);
                     final Color squareColor = isSelected ? const Color.fromARGB(255, 198, 223, 255).withValues(alpha: 0.8) : baseColor;
 
                     Piece? currentPiece =  _gameLoop.gamestate.board.grid[row][col];
+                    
+                    final List<Move?> moveToCurrentSquare = selectionIsActive 
+                      ? selectedMoves.where((m) => m.endSquare == rowColToFileRank(row, col)).toList() 
+                      : const <Move>[];
+
+                    final Move? targetMove = moveToCurrentSquare.firstOrNull; //filter out promotion same square moves
+                    
                     return GestureDetector (
                       onTap:() => handleSquareTap(currentPiece, row, col),
                       child: Container(
                         color: squareColor,
-                        // Here is where you can later check if a piece sits on this square
-                        child: Center(
-                          child: currentPiece != null ? PrintedPiece(
-                            piece: currentPiece,
-                            width: 45,
-                            height: 45,
-                          ) 
-                          : null,    
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            if (targetMove != null)
+                              MoveIndicator(isCapture: targetMove.capturedType != null,),
+                            if (currentPiece != null) 
+                              PrintedPiece(
+                                piece: currentPiece,
+                                width: 45,
+                                height: 45,
+                              ),   
+                          ], 
                         ),
                       ),
                     );

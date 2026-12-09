@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'util.dart';
 import 'types.dart';
 import 'board.dart';
@@ -271,7 +269,7 @@ class GameState {
 
     for (var (a, b) in shifts) {
       final targetSquare = '${file + a}${rank + b}';
-      if (Board.isValidSquare(targetSquare)) { 
+      if (!Board.isValidSquare(targetSquare)) { 
         continue;
       }
       final piece = board[targetSquare];
