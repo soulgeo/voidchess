@@ -43,17 +43,17 @@ class PlayerCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Gap(5),
+                  Gap(3),
                   Align (   
                     alignment: Alignment.topLeft, 
-                    heightFactor: 0.8,
+                    heightFactor: 0.85,
                     child: Text(
                       playerName,
                       style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(212, 0, 8, 34)),
                     ),
                   ),
                   CapturedPieces(player: playerColor , capturedPieces: capturedPieces ),
-                  Gap(5),
+                  Gap(3),
                 ],
               ),
             ),

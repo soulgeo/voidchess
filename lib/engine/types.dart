@@ -17,6 +17,24 @@ enum Player {
 
 enum PieceType { pawn, knight, bishop, rook, queen, king }
 
+extension PiecePoints on PieceType { //used in capturedPieces
+  int get points {
+    switch (this) {
+      case PieceType.pawn:
+        return 1;
+      case PieceType.knight:
+      case PieceType.bishop:
+        return 3;
+      case PieceType.rook:
+        return 5;
+      case PieceType.queen:
+        return 9;
+      case PieceType.king:
+        return 0;
+    }
+  }
+}
+
 class Piece {
   final Player player;
   final PieceType type;
@@ -57,7 +75,7 @@ const bB = Piece(Player.black, PieceType.bishop);
 const bQ = Piece(Player.black, PieceType.queen);
 const bK = Piece(Player.black, PieceType.king);
 
-const pieces = {
+const pieces = { //used in printedPiece
   Player.white: {
     PieceType.pawn: wp,
     PieceType.rook: wR,
