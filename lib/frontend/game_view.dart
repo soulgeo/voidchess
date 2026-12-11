@@ -33,6 +33,7 @@ class _GameViewState extends State<GameView> {
   late bool selectionIsActive;
   late Player turnPlayer;
   late List<Move> selectedMoves;
+  late Map<Player,List<Piece>> capturedPieces;
 
   void _initGameLoop() {
     _gameLoop = GameLoop(
@@ -44,14 +45,15 @@ class _GameViewState extends State<GameView> {
       onMove: (gamestate, move) {
         if (!mounted) return;
         setState(() {
-          // Re-render board and reset UI selection states
-          selectedRow = -1;
-          selectedCol = -1;
-          selectedMoves = [];
-          selectionIsActive = false;  
-        });
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) setState(() {});
+          if (move.capturedType != null) {
+            final Player capturingPlayer = gamestate.turnPlayer == Player.white ? Player.black : Player.white;
+            capturedPieces[capturingPlayer]?.add(Piece(capturingPlayer*-1, move.capturedType!),);
+          } 
+        // Reset selection state
+        selectedRow = -1;
+        selectedCol = -1;
+        selectedMoves = [];
+        selectionIsActive = false;
         });
       },
       timeControlMinutes: widget.timeControlMinutes,
@@ -61,12 +63,33 @@ class _GameViewState extends State<GameView> {
     unawaited(_gameLoop.run());
   }
 
+  void _selectSquare(int row, int col, List<Move> legalMoves) {
+    selectedRow = row;
+    selectedCol = col;
+    selectedMoves = legalMoves
+        .where((m) => m.startSquare == rowColToFileRank(row, col))
+        .toList();
+    selectionIsActive = true;
+  }
+
+  void _resetSelection() {
+    selectedRow = -1;
+    selectedCol = -1;
+    selectedMoves = [];
+    selectionIsActive = false;
+  }
+
+  void _completeMove(Move move) {
+    if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
+      _moveCompleter!.complete(move);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
-    selectedRow = -1;
-    selectedCol = -1;
-    selectionIsActive = false;
+    _resetSelection();
+    capturedPieces = {Player.white:[],Player.black:[]};
     _initGameLoop();
   } 
 
@@ -77,18 +100,18 @@ class _GameViewState extends State<GameView> {
     setState(() {
       if (!selectionIsActive) {
         if (currentPiece != null && currentPiece.player == turnPlayer) {
-          selectedRow = row;
-          selectedCol = col;
-          selectedMoves = legalMoves.where((m) => m.startSquare == rowColToFileRank(selectedRow, selectedCol)).toList();
-          selectionIsActive = true;
+          _selectSquare(row, col, legalMoves);
         }
-      } else {
-        final Piece selectedPiece = _gameLoop.gamestate.board.grid[selectedRow][selectedCol]!;
+        return;
+      } 
+      else {
         final String startSquare = rowColToFileRank(selectedRow, selectedCol);
         final String endSquare = rowColToFileRank(row, col);
-        
-        final candidateMove = Move(selectedPiece.type, startSquare, endSquare);
-        final matchingMoves = legalMoves.where((m) => m == candidateMove).toList();
+        final Piece? targetPiece = _gameLoop.gamestate.board[endSquare];
+
+        final matchingMoves = legalMoves
+        .where((m) => m.startSquare == startSquare && m.endSquare == endSquare)
+        .toList();
 
         if (matchingMoves.isNotEmpty) {
           final bool needsPromotion = matchingMoves.any((m) => m.promotingType != null);
@@ -96,23 +119,20 @@ class _GameViewState extends State<GameView> {
             // Prompt user for PieceType (queen, rook, bishop, knight) and build:
             // Move.promotion(startSquare, endSquare, chosenType)
             // Defaulting to Queen promotion to keep it playable for now
-            final queenPromotionMove = Move.promotion(startSquare, endSquare, PieceType.queen);
-            if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
-              _moveCompleter!.complete(queenPromotionMove);
-            }
-          } else if (_moveCompleter != null && !_moveCompleter!.isCompleted) {
-            _moveCompleter!.complete(candidateMove);
+            final Move queenPromotionMove = targetPiece != null && targetPiece.player != turnPlayer
+            ? Move.captureAndPromote(startSquare, endSquare, targetPiece.type, PieceType.queen)
+            : Move.promotion(startSquare, endSquare, PieceType.queen);
+            _completeMove(queenPromotionMove);
           }
-        } else if (currentPiece != null && currentPiece.player == turnPlayer) {
-          selectedRow = row;
-          selectedCol = col;
-          selectedMoves = legalMoves.where((m) => m.startSquare == rowColToFileRank(selectedRow, selectedCol)).toList();
-          selectionIsActive = true;
-        } else {
-          selectedRow = -1;
-          selectedCol = -1;
-          selectedMoves = [];
-          selectionIsActive = false;
+          else {
+            _completeMove(matchingMoves.first);
+          }
+        } 
+        else if (currentPiece != null && currentPiece.player == turnPlayer) {
+          _selectSquare(row, col, legalMoves);
+        } 
+        else {
+          _resetSelection();
         }
       }
     });  
@@ -149,9 +169,10 @@ class _GameViewState extends State<GameView> {
           children: [
             PlayerCard (
               playerName: 'Player2', 
-              playerColor: 'black', 
+              playerColor: Player.black, 
               remainingMs: () => _gameLoop.clockFor(Player.black).remainingMilliseconds, 
               clockIsActive: _gameLoop.clockFor(Player.black).isRunning,
+              capturedPieces: capturedPieces,
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24.0),
@@ -206,9 +227,10 @@ class _GameViewState extends State<GameView> {
             ),
             PlayerCard (
               playerName: 'Player1', 
-              playerColor: 'white', 
+              playerColor: Player.white, 
               remainingMs: () => _gameLoop.clockFor(Player.white).remainingMilliseconds, 
               clockIsActive: _gameLoop.clockFor(Player.white).isRunning,
+              capturedPieces: capturedPieces,
             ),
           ],
         ),

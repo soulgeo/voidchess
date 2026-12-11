@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:voidchess/frontend/player_clock.dart';
-import 'get_captured_pieces.dart';
-import 'print_captured_pieces.dart';
+import 'captured_pieces.dart';
 import 'package:gap/gap.dart';
+import '../engine/types.dart';
 
 class PlayerCard extends StatelessWidget {
   const PlayerCard ({
@@ -11,18 +11,21 @@ class PlayerCard extends StatelessWidget {
     required this.playerColor,
     required this.remainingMs,
     required this.clockIsActive,
+    required this.capturedPieces,
   });
   
   final String playerName;
-  final String playerColor;
+  final Player playerColor;
   final int Function() remainingMs;
   final bool clockIsActive;
+  final Map<Player,List<Piece>> capturedPieces;
 
 @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: 14.0),
       child: Container(
+        // constraints: BoxConstraints(minHeight: 80),
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         decoration: BoxDecoration(
           color: const Color.fromARGB(172, 127, 166, 213), 
@@ -40,14 +43,16 @@ class PlayerCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding( 
-                    padding: EdgeInsetsGeometry.only(top: 10),      
-                      child: Text(
+                  Gap(5),
+                  Align (   
+                    alignment: Alignment.topLeft, 
+                    heightFactor: 0.8,
+                    child: Text(
                       playerName,
                       style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color.fromARGB(212, 0, 8, 34)),
-                      ),
                     ),
-                  PrintCapturedPieces(color: playerColor == 'white' ? 'black' : 'white', capturedPieces: capturedPieces.pieces ),
+                  ),
+                  CapturedPieces(player: playerColor , capturedPieces: capturedPieces ),
                   Gap(5),
                 ],
               ),
