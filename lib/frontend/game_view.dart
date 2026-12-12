@@ -34,6 +34,7 @@ class _GameViewState extends State<GameView> {
   late Player turnPlayer;
   late List<Move> selectedMoves;
   late Map<Player,List<Piece>> capturedPieces;
+  late List<String> highlightedSquares;
 
   void _initGameLoop() {
     _gameLoop = GameLoop(
@@ -44,16 +45,20 @@ class _GameViewState extends State<GameView> {
       },
       onMove: (gamestate, move) {
         if (!mounted) return;
-        setState(() {
+        setState(() { 
+          // Update captured pieces list for each player
           if (move.capturedType != null) {
-            final Player capturingPlayer = gamestate.turnPlayer == Player.white ? Player.black : Player.white;
+            final Player capturingPlayer = gamestate.turnPlayer*-1; //previous turn player
             capturedPieces[capturingPlayer]?.add(Piece(capturingPlayer*-1, move.capturedType!),);
           } 
-        // Reset selection state
-        selectedRow = -1;
-        selectedCol = -1;
-        selectedMoves = [];
-        selectionIsActive = false;
+          // Last move highlight on board
+          highlightedSquares.clear();
+          highlightedSquares.addAll([move.startSquare, move.endSquare]);
+          // Reset selection state
+          selectedRow = -1;
+          selectedCol = -1;
+          selectedMoves = [];
+          selectionIsActive = false;
         });
       },
       timeControlMinutes: widget.timeControlMinutes,
@@ -90,6 +95,7 @@ class _GameViewState extends State<GameView> {
     super.initState();
     _resetSelection();
     capturedPieces = {Player.white:[],Player.black:[]};
+    highlightedSquares = [];
     _initGameLoop();
   } 
 
@@ -186,39 +192,58 @@ class _GameViewState extends State<GameView> {
                   // Calculate row and column from index (0 to 63)
                     final int row = index ~/ 8;
                     final int col = index % 8;
+                    final String currentSquare = rowColToFileRank(row, col);
                     
                     // Determine light or dark square
                     bool isLight = (row + col) % 2 == 0;
 
                     final bool isSelected = (selectedRow == row && selectedCol == col);
-                    final Color baseColor = isLight ? const Color.fromARGB(255, 229, 235, 237) : const Color.fromARGB(255, 0, 68, 127);
-                    final Color squareColor = isSelected ? const Color.fromARGB(255, 198, 223, 255).withValues(alpha: 0.8) : baseColor;
+                    final Color squareColor = isLight ? const Color.fromARGB(255, 229, 235, 237) : const Color.fromARGB(255, 0, 68, 127);
+                    final Color? lastMoveTint = highlightedSquares.contains(currentSquare) 
+                    ? const Color.fromARGB(255, 216, 198, 125).withValues(alpha: 0.7) : null ;
+                    final Color? selectionTint = isSelected ? const Color.fromARGB(255, 142, 191, 255).withValues(alpha: 0.6) : null;
+                    
 
                     Piece? currentPiece =  _gameLoop.gamestate.board.grid[row][col];
                     
                     final List<Move?> moveToCurrentSquare = selectionIsActive 
-                      ? selectedMoves.where((m) => m.endSquare == rowColToFileRank(row, col)).toList() 
+                      ? selectedMoves.where((m) => m.endSquare == currentSquare).toList() 
                       : const <Move>[];
 
                     final Move? targetMove = moveToCurrentSquare.firstOrNull; //filter out promotion same square moves
                     
                     return GestureDetector (
                       onTap:() => handleSquareTap(currentPiece, row, col),
-                      child: Container(
-                        color: squareColor,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            if (targetMove != null)
-                              MoveIndicator(isCapture: targetMove.capturedType != null,),
-                            if (currentPiece != null) 
-                              PrintedPiece(
-                                piece: currentPiece,
-                                width: 45,
-                                height: 45,
-                              ),   
-                          ], 
-                        ),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Container(color: squareColor),
+                          if (lastMoveTint != null)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: Container(color: lastMoveTint),
+                              ),
+                            ),
+                          if (selectionTint != null)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: Container(color: selectionTint),
+                              ),
+                            ),
+                          Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              if (targetMove != null)
+                                MoveIndicator(isCapture: targetMove.capturedType != null,),
+                              if (currentPiece != null) 
+                                PrintedPiece(
+                                  piece: currentPiece,
+                                  width: 40,
+                                  height: 40,
+                                ),   
+                            ], 
+                          ),
+                        ],
                       ),
                     );
                   }),

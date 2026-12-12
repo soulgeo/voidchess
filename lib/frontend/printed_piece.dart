@@ -25,11 +25,13 @@ class PrintedPiece extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      _getAssetPath(),
+    return SizedBox(
       width: width,
       height: height,
-      fit: fit ?? BoxFit.contain,
+      child: SvgPicture.asset(
+        _getAssetPath(),
+        fit: fit ?? BoxFit.contain,
+      ),
     );
   }
 }

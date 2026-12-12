@@ -17,7 +17,8 @@ enum Player {
 
 enum PieceType { pawn, knight, bishop, rook, queen, king }
 
-extension PiecePoints on PieceType { //used in capturedPieces
+//used in capturedPieces
+extension PiecePoints on PieceType { 
   int get points {
     switch (this) {
       case PieceType.pawn:

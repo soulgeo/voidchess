@@ -49,7 +49,7 @@ class CapturedPieces extends StatelessWidget {
     final int pointAdvantage = _sumPoints(player) - _sumPoints(player*-1);
 
     return Container(
-      constraints: BoxConstraints(minHeight: 23),
+      constraints: BoxConstraints(minHeight: 25),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
