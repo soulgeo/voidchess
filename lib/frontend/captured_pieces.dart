@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'printed_piece.dart';
+import 'piece.dart';
 import '../engine/types.dart';
 
 class CapturedPieces extends StatelessWidget {
